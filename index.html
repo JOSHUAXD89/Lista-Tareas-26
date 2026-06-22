@@ -8,6 +8,44 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    <h1>Lista de tareas</h1>
+    <div class="contenedor">
+    <h1 class="titulo">Lista de tareas</h1>
+        <p class="mensaje">Escribe tu primera tarea</p>
+        <input type="text" class="tarea-entrada" placeholder="Estudiar para el examen de ..."/>
+
+        <div class="contenedor-botones">
+            <button class="boton boton-agregar">Crear tarea</button>
+            <button class="boton boton-agregar">Ocultar completadas</button>
+            <button class="boton boton-agregar">Eliminar completadas</button>
+        </div>
+
+        <div class="contenedor-contadores"></div>
+        <p>Tareas totales: <span class="tareas-totales">1</span> </p>
+        <p>Tareas completadas: <span class="tareas-completadas">1</span> </p>
+
+        <div class="contenedor-tareas">
+
+            //Tarea nueva
+
+            <div class="tarea">
+                <p class="tarea-texto">Estudiar para el exame de Limón</p>
+                <div class="tarea-íconos">
+                    <i>check</i>
+                    <i>check</i>
+                </div>
+            </div>
+            //Tarea completada
+
+            <div class="tarea tarea-completada">
+                <p class="tarea-texto">Puto Toño ya manda algo</p>
+                <div class="tarea-íconos">
+                    <i>dash</i>
+                    <i>check</i>
+                </div>
+
+        </div>
+
+    </div>
+    
 </body>
 </html>
