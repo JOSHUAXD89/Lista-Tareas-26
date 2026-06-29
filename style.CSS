@@ -137,3 +137,68 @@ body  {
 .boton-eliminar:hover {
     background-color: var(--btn-remove-hover);
 }
+
+.contenedor-contadores {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-md);
+    gap: var(--space-md);
+    background-color: var(--bgcitainer-counter);
+    border: var(--border-size) solid var(--border-color);
+    border-radius: var(--border-radius);
+}
+
+.contenedor-contadores p {
+    font-size: .95rem;
+    color: var(--text-primary);
+}
+
+.tareas-totales,
+.tareas-completadas {
+    font-weight: 700;
+    color: var(--text-counter); 
+}
+
+.contenedor-tareas {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.tarea {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--border-radius);
+    background-color: var(--bg-task);
+    gap: var(--space-md);
+}
+
+.tarea-texto {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.tarea.íconos {
+    flex-grow: 0;
+    flex-shrink: 0;
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.tarea-íconos i {
+    font-size: 1.4rem;
+    color: var(--icon-color);
+    cursor: pointer;
+}
+
+.tarea-íconos i:hover {
+    color: var(--icon-color-hover);
+}
+
+.tarea-completada {
+    text-decoration: line-through;
+    background-color: var(--bg-task-complete);
+}
