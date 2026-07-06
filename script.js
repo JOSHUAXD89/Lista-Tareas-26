@@ -3,6 +3,7 @@
 const tareaEntrada = document.getElementById("tarea-entrada");
 const botonAgregar = document.getElementById("boton-agregar");
 const mensaje = document.getElementById("mensaje");
+const contenedorTareas = document.getElementById("contenedor-tareas");
 
 /* Escuchadores */
 
@@ -18,6 +19,8 @@ function agregarTarea() {
     //Evaluar la constante texto
     
     if(texto) {
+        const elementoTarea = crearElementoTarea();
+        contenedorTareas.append(elementoTarea);
         tareaEntrada.value = "";
         mensaje.textContent = "Tarea creada correctamente"
     } else {
@@ -47,12 +50,26 @@ function crearElementoTarea() {
    const iconoCompletado = document.createElement("i")
    const iconoEliminar = document.createElement("i");
 
+    //Crear la estructura de la tarea
 
-   console.log(tareaContenedor);
-   console.log(tareaTexto);
-   console.log(iconosContenedor);
-   console.log(iconoCompletado);
-   console.log(iconoEliminar);
+    iconosContenedor.append(iconoCompletado, iconoEliminar);
+    tareaContenedor.append(tareaTexto, iconosContenedor);
+
+    //Agregar las clases a los elementos
+
+    tareaContenedor.classList.add("tarea");
+    tareaTexto.classList.add("tarea-texto");
+    iconosContenedor.classList.add("tarea-iconos");
+    iconoCompletado.classList.add("bi", "bi-check-circle");
+    iconoEliminar.classList.add("bi", "bi-trash2");
+
+    //Agregar el texto que el usuario escriba en el input
+
+    tareaTexto.innerText = tareaEntrada.value;
+
+    //Retornamos la estructura de la tarea
+    return tareaContenedor;
+   
 }
 
 /* Al presionar la tecla enter se ejecuta Agregar Tarea */

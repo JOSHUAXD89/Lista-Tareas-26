@@ -31,7 +31,7 @@
     --btn-add-hover: #37711a;
     --btn-hide-hover:#9e562d;
     --btn-remove-hover: #9b2929;
-    --btn-text: var(--bg-container);
+    --btn-text: var(--bg-body);
     --btn-text-hover: var(--text-primary);
 
     /* Color íconos */
