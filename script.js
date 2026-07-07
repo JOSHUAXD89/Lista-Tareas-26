@@ -67,6 +67,28 @@ function crearElementoTarea() {
 
     tareaTexto.innerText = tareaEntrada.value;
 
+    //Escuchadores de los íconos
+    iconoCompletado.addEventListener("click", (e) => {
+        const tareaElemento = e.target.parentNode.parentNode;
+        const esCpmpletada = tareaElemento.classList.contains("tareacompletada");
+
+        tareaElemento.classList.toggle("tarea-completada");
+
+        if(esCpmpletada) {
+            e.target.classList.remove("bi-dash-circle");
+            e.target.classList.add("bi-check-circle");
+        } else {
+            e.target.classList.remove("bi-check-circle")
+            e.target.classList.add("bi-dash-circle");
+        }
+        
+    });
+
+    iconoEliminar.addEventListener("click", (e) => {
+        const tareaElemento = e.target.parentNode.parentNode;
+        tareaElemento.remove();
+    }) 
+
     //Retornamos la estructura de la tarea
     return tareaContenedor;
    
