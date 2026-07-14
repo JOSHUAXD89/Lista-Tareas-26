@@ -1,16 +1,22 @@
-/* Referencias */
+/* Referencias generales*/
 
 const tareaEntrada = document.getElementById("tarea-entrada");
 const botonAgregar = document.getElementById("boton-agregar");
 const mensaje = document.getElementById("mensaje");
 const contenedorTareas = document.getElementById("contenedor-tareas");
 const contadorTotales = document.getElementById("tareas-totales");
-const contadorTerminadas = document.getElementById("tareas-completadas");
+const contadorCompletadas = document.getElementById("tareas-completadas"); 
+const botonOcultar = document.getElementById("boton-ocultar");
+const botonEliminar = document.getElementById("boton-eliminar");
 
-console.log(tareasTotales.textContent);
-console.log(tareasCompletadas.textContent);
+console.log(botonOcultar);
+console.log(botonEliminar);
 
 /* Escuchadores */
+
+botonAgregar.addEventListener("click", agregarTarea);
+botonOcultar.addEventListener("click", ocultarCompletadas);
+botonEliminar.addEventListener("click", eliminarCompletadas);
 
 botonAgregar.addEventListener("click", agregarTarea);
 
@@ -28,6 +34,8 @@ function agregarTarea() {
         contenedorTareas.append(elementoTarea);
         tareaEntrada.value = "";
         mensaje.textContent = "Tarea creada correctamente"
+        //Actualizamos contadores
+        actualizarContadores();
     } else {
         mensaje.textContent = "No escribiste nadota"
     }
@@ -86,17 +94,65 @@ function crearElementoTarea() {
             e.target.classList.remove("bi-check-circle")
             e.target.classList.add("bi-dash-circle");
         }
+
+        //Actualizar contadores
+
+        actualizarContadores();
         
     });
 
     iconoEliminar.addEventListener("click", (e) => {
         const tareaElemento = e.target.parentNode.parentNode;
         tareaElemento.remove();
+
+        //Actualizar contadores
+
+        actualizarContadores();
     }) 
 
     //Retornamos la estructura de la tarea
     return tareaContenedor;
    
+}
+
+/* Función Ocultar Completadas. Muestra y oculta las tareas marcadas como completadas */
+
+let tareasOcultas = false; //Controlar el estado de las tareas
+
+function ocultarCompletadas() {
+    const tareasCompletadas = document.querySelectorAll(".tarea-completada");
+    
+    //Iteración de elementos - Recorrer colecciones
+
+    tareasCompletadas.forEach( (tarea) => {
+       
+        if(tareasOcultas) {
+            //Mostramos tareas
+            tarea.style.display = "flex";
+        } else {
+            //Ocultamos tareas
+            tarea.style.display = "none";
+        }
+        
+    } );
+
+    //Cambiamos el estilo de la variable
+    
+    tareasOcultas = !tareasOcultas;
+
+    //Cambiar el texto del botón
+
+    if(tareasOcultas) {
+        botonOcultar.textContent = "Mostrar completadas"
+    } else {
+        botonOcultar.textContent = "Ocultar completadas"
+    }
+}
+
+/* Función Eliminar Completadas. Ésto boora las tareas marcadas como completadas */
+
+function eliminarCompletadas() {
+    console.log("Bórrala ctm")
 }
 
 /* Al presionar la tecla enter se ejecuta Agregar Tarea */
@@ -107,3 +163,20 @@ tareaEntrada.addEventListener("keydown", (e) => {
         agregarTarea();
     }
 })
+
+/* Actualizamos los contadores */
+
+function actualizarContadores() {
+
+    //Contar todas las tareas
+
+    const tareasTotales = document.querySelectorAll(".tarea");
+    const tareasCompletadas = document.querySelectorAll(".tarea-completada");
+
+    contadorTotales.textContent = tareasTotales.length;
+    contadorCompletadas.textContent = tareasCompletadas.length;
+} 
+
+/* Al inicializar la página */
+
+actualizarContadores();
