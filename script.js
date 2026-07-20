@@ -152,7 +152,14 @@ function ocultarCompletadas() {
 /* Función Eliminar Completadas. Ésto boora las tareas marcadas como completadas */
 
 function eliminarCompletadas() {
-    console.log("Bórrala ctm")
+    const tareasCompletadas = document.querySelectorAll(".tarea-completada")
+
+    tareasCompletadas.forEach( tarea => tarea.remove() )
+
+    //Actualizar los contadores
+
+actualizarContadores();
+
 }
 
 /* Al presionar la tecla enter se ejecuta Agregar Tarea */
