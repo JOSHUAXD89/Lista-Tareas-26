@@ -92,9 +92,11 @@ function crearElementoTarea() {
         if(esCpmpletada) {
             e.target.classList.remove("bi-dash-circle");
             e.target.classList.add("bi-check-circle");
+            mensaje.textContent = "Tarea desmarcada como completada ptm!"
         } else {
             e.target.classList.remove("bi-check-circle")
             e.target.classList.add("bi-dash-circle");
+            mensaje.textContent = "Tarea marcada como completada ptm!"
         }
 
         //Actualizar contadores
@@ -107,6 +109,8 @@ function crearElementoTarea() {
     iconoEliminar.addEventListener("click", (e) => {
         const tareaElemento = e.target.parentNode.parentNode;
         tareaElemento.remove();
+        mensaje.textContent = "Tarea eliminada"
+
 
         //Actualizar contadores
         actualizarContadores();
@@ -148,8 +152,10 @@ function ocultarCompletadas() {
 
     if(tareasOcultas) {
         botonOcultar.textContent = "Mostrar completadas"
+        mensaje.textContent = "Se han ocultado las tareas completadas"
     } else {
         botonOcultar.textContent = "Ocultar completadas"
+        mensaje.textContent = "Se han mostrado las tareas completadas"
     }
 }
 
@@ -159,6 +165,8 @@ function eliminarCompletadas() {
     const tareasCompletadas = document.querySelectorAll(".tarea-completada")
 
     tareasCompletadas.forEach( tarea => tarea.remove() )
+
+    mensaje.textContent = "Se han eliminado todas las tareas completadas weon"
 
     //Actualizar los contadores
     actualizarContadores();
