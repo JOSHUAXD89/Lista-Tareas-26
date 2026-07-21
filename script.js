@@ -36,6 +36,8 @@ function agregarTarea() {
         mensaje.textContent = "Tarea creada correctamente"
         //Actualizamos contadores
         actualizarContadores();
+        //Actualizar botones
+        actualizarBotones();
     } else {
         mensaje.textContent = "No escribiste nadota"
     }
@@ -96,8 +98,9 @@ function crearElementoTarea() {
         }
 
         //Actualizar contadores
-
         actualizarContadores();
+        //Actualizar botones
+        actualizarBotones();
         
     });
 
@@ -106,8 +109,9 @@ function crearElementoTarea() {
         tareaElemento.remove();
 
         //Actualizar contadores
-
         actualizarContadores();
+        //Actualizar botones
+        actualizarBotones();
     }) 
 
     //Retornamos la estructura de la tarea
@@ -157,8 +161,45 @@ function eliminarCompletadas() {
     tareasCompletadas.forEach( tarea => tarea.remove() )
 
     //Actualizar los contadores
+    actualizarContadores();
+     //Actualizar botones
+    actualizarBotones();
+}
 
-actualizarContadores();
+/* Actualizar estado de botones */
+
+function actualizarBotones() {
+
+    const tareasTotales = document.querySelectorAll(".tarea");
+    const tareasCompletadas = document.querySelectorAll(".tarea-completada")
+
+    //Deshabilitar "botón ocultar" si no hay tareas completadas
+
+    if(tareasCompletadas.length === 0) {
+    //El botón se deshabilita
+    botonOcultar.disabled = true;
+    botonOcultar.style.opacity = "0.5";
+    botonOcultar.style.cursor = "not-allowed";
+    } else {
+    //El botón se habilita
+    botonOcultar.disabled = false;
+    botonOcultar.style.opacity = "1";
+    botonOcultar.style.cursor = "pointer";
+    }
+
+    //Deshabilitar "botón eliminar si no hay tareas marcadas como completadas"
+
+     if(tareasCompletadas.length === 0) {
+    //El botón se deshabilita
+    botonEliminar.disabled = true;
+    botonEliminar.style.opacity = "0.5";
+    botonEliminar.style.cursor = "not-allowed";
+    } else {
+    //El botón se habilita
+    botonEliminar.disabled = false;
+    botonEliminar.style.opacity = "1";
+    botonEliminar.style.cursor = "pointer";
+    }
 
 }
 
@@ -187,3 +228,4 @@ function actualizarContadores() {
 /* Al inicializar la página */
 
 actualizarContadores();
+actualizarBotones();
