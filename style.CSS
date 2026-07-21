@@ -110,7 +110,7 @@ body  {
     color: var(--btn-text);
 }
 
-.boton:hover {
+.boton:not(:disabled):hover {
     color: var(--btn-text-hover);
 }
 
@@ -118,7 +118,7 @@ body  {
     background-color: var(--btn-add);
 }
 
-.boton-agregar:hover {
+.boton-agregar:not(:disabled):hover {
     background-color: var(--btn-add-hover);
 }
 
@@ -126,7 +126,7 @@ body  {
     background-color: var(--btn-hide);
 }
 
-.boton-ocultar:hover {
+.boton-ocultar:not(:disabled):hover {
     background-color: var(--btn-hide-hover);
 }
 
@@ -134,7 +134,7 @@ body  {
     background-color: var(--btn-remove);
 }
 
-.boton-eliminar:hover {
+.boton-eliminar:not(:disabled):hover {
     background-color: var(--btn-remove-hover);
 }
 
