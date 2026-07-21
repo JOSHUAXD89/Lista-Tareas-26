@@ -164,6 +164,12 @@ function ocultarCompletadas() {
 function eliminarCompletadas() {
     const tareasCompletadas = document.querySelectorAll(".tarea-completada")
 
+    if(tareasCompletadas.length === 0) {
+        mensaje.textContent = "No hay tareas completadas para eliminar carboncito"
+        return
+    }
+
+
     tareasCompletadas.forEach( tarea => tarea.remove() )
 
     mensaje.textContent = "Se han eliminado todas las tareas completadas weon"
@@ -172,6 +178,11 @@ function eliminarCompletadas() {
     actualizarContadores();
      //Actualizar botones
     actualizarBotones();
+
+    if(tareasOcultas) {
+        tareasOcultas = false;
+        botonOcultar.textContent = "Ocultar completadas";
+    }
 }
 
 /* Actualizar estado de botones */
